@@ -41,10 +41,6 @@ func muori():
 
 func _ready() -> void:
 	add_to_group("bird")
-	var testo := FileAccess.get_file_as_string("res://NeuralNetwork/FileJson/generazione.json")
-	var dati = JSON.parse_string(testo)
-	rete = NeuraNetwork.new()
-	rete.carica(dati["popolazione"][48])
 
 func _physics_process(delta: float) -> void:
 	# Imposta il colore degli occhi con il negativo del player
