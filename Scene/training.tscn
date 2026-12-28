@@ -10,7 +10,6 @@
 size = Vector2(1927, 115)
 
 [node name="Training" type="Node2D" unique_id=175069555]
-script = ExtResource("1_03iqk")
 
 [node name="Fondo" type="Area2D" parent="." unique_id=1037966333]
 position = Vector2(965, 1330)
@@ -43,3 +42,6 @@ script = ExtResource("5_thj8p")
 
 [node name="Gestore" type="Node" parent="." unique_id=21051015]
 script = ExtResource("7_gest")
+
+[node name="SpawnerMuri" type="Node" parent="." unique_id=152540078]
+script = ExtResource("1_03iqk")

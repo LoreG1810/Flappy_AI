@@ -15,6 +15,8 @@ var is_Dead: bool = false
 var Play: bool = true
 # Da il colore del personaggio
 var colore: Color = "#5fcde4"
+# Dice al game che livello di ai spawnare
+var Lvl_Ai := ""
 
 func _ready() -> void:
 	# Funziona sempre

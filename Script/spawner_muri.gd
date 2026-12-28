@@ -1,4 +1,4 @@
-extends Node2D
+extends Node
 
 # Carica la scena prima di inizializarla
 var muri = preload("res://Scene/muri.tscn")

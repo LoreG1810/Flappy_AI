@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d2ocavifg6wls" path="res://Script/spawner_muri.gd" id="1_03iqk"]
 [ext_resource type="PackedScene" uid="uid://crn7wbbpn1nao" path="res://Scene/player.tscn" id="1_mhtsl"]
+[ext_resource type="Script" uid="uid://du182h424cydy" path="res://Script/game.gd" id="1_sagxc"]
 [ext_resource type="Script" uid="uid://c7jgpwbmiyau4" path="res://Script/death_zone.gd" id="2_w51g1"]
 [ext_resource type="PackedScene" uid="uid://b1uleeyrprmf6" path="res://Scene/muri.tscn" id="3_4jv7b"]
 [ext_resource type="Script" uid="uid://bc4dgnt411oa3" path="res://Script/score_lable.gd" id="5_thj8p"]
@@ -12,7 +13,7 @@
 size = Vector2(1927, 115)
 
 [node name="Game" type="Node2D" unique_id=571322210]
-script = ExtResource("1_03iqk")
+script = ExtResource("1_sagxc")
 
 [node name="Muri" parent="." unique_id=906410984 instance=ExtResource("3_4jv7b")]
 position = Vector2(1993, 540)
@@ -51,3 +52,6 @@ theme_override_fonts/font = ExtResource("6_h8jt7")
 theme_override_font_sizes/font_size = 75
 text = "Score: 0"
 script = ExtResource("5_thj8p")
+
+[node name="SpawnerMuri" type="Node" parent="." unique_id=923689758]
+script = ExtResource("1_03iqk")

@@ -1,0 +1,19 @@
+extends Node2D
+
+var modelli_path = "res://NeuralNetwork/FileJson/modelli.json"
+var modelli_dict: Dictionary = {}
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	if EventBus.Lvl_Ai == "":
+		return
+	var modelli_json := FileAccess.get_file_as_string("res://NeuralNetwork/FileJson/modelli.json")
+	modelli_dict = JSON.parse_string(modelli_json)
+	_spawn_ai(EventBus.Lvl_Ai)
+
+func _spawn_ai(lvl_ai: String) -> void:
+	var bird_ai = preload("res://Scene/AI.tscn").instantiate()
+	bird_ai.rete = NeuraNetwork.new()
+	bird_ai.rete.carica(modelli_dict[lvl_ai])
+	bird_ai.position = Vector2(345, 540)
+	add_child(bird_ai)

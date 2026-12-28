@@ -1,0 +1,191 @@
+[gd_scene format=3 uid="uid://bu8mk1k2l8gr"]
+
+[ext_resource type="FontFile" uid="uid://depsl3weleljc" path="res://Font/Minecraft.ttf" id="1_75nk0"]
+[ext_resource type="Script" uid="uid://dnbrsyp2f4p6" path="res://Script/lvl_ai_menu.gd" id="1_i1k7r"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xtxdr"]
+content_margin_top = 10.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0, 0, 0, 0.22745098)
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d17m1"]
+content_margin_top = 10.0
+bg_color = Color(0, 0.48235294, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0, 0, 0, 0.22745098)
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1qg81"]
+content_margin_top = 10.0
+bg_color = Color(0.8175213, 0.8175213, 0.81752115, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0, 0, 0, 0.22745098)
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i1k7r"]
+content_margin_top = 10.0
+bg_color = Color(0.6509804, 0.7176471, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0, 0, 0, 0.22745098)
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w3bf5"]
+content_margin_top = 10.0
+bg_color = Color(0.6313726, 0, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0, 0, 0, 0.22745098)
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_smtc1"]
+content_margin_top = 10.0
+bg_color = Color(0.57254905, 0, 0.54509807, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0, 0, 0, 0.22745098)
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[node name="Control" type="Control" unique_id=586908019]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_i1k7r")
+
+[node name="Blur" type="ColorRect" parent="." unique_id=893810864]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(0, 0, 0, 0.36862746)
+
+[node name="Label" type="Label" parent="." unique_id=1913720715]
+layout_mode = 0
+offset_left = 524.5
+offset_top = 223.0
+offset_right = 1395.5
+offset_bottom = 299.0
+theme_override_fonts/font = ExtResource("1_75nk0")
+theme_override_font_sizes/font_size = 75
+text = "Scegli la difficolta dell'AI"
+horizontal_alignment = 1
+
+[node name="Menu" type="VBoxContainer" parent="." unique_id=565268152]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -287.75
+offset_top = -220.0
+offset_right = 287.75
+offset_bottom = 316.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Facile" type="Button" parent="Menu" unique_id=1892188071]
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0, 0.48235294, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0.81960785, 0, 1)
+theme_override_fonts/font = ExtResource("1_75nk0")
+theme_override_font_sizes/font_size = 65
+theme_override_styles/normal = SubResource("StyleBoxFlat_xtxdr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_d17m1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1qg81")
+text = "Facile"
+
+[node name="Media" type="Button" parent="Menu" unique_id=802278812]
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.6509804, 0.7176471, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 0, 1)
+theme_override_fonts/font = ExtResource("1_75nk0")
+theme_override_font_sizes/font_size = 65
+theme_override_styles/normal = SubResource("StyleBoxFlat_xtxdr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_i1k7r")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1qg81")
+text = "Media"
+
+[node name="Difficile" type="Button" parent="Menu" unique_id=1704709397]
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.6313726, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_75nk0")
+theme_override_font_sizes/font_size = 65
+theme_override_styles/normal = SubResource("StyleBoxFlat_xtxdr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_w3bf5")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1qg81")
+text = "Difficile"
+
+[node name="Impossibile" type="Button" parent="Menu" unique_id=928741887]
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.57241005, 0, 0.5437326, 1)
+theme_override_colors/font_hover_color = Color(1, 0, 1, 1)
+theme_override_fonts/font = ExtResource("1_75nk0")
+theme_override_font_sizes/font_size = 65
+theme_override_styles/normal = SubResource("StyleBoxFlat_xtxdr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_smtc1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1qg81")
+text = "Impossibile"
+
+[node name="Torna al menu" type="Button" parent="Menu" unique_id=241196205]
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_75nk0")
+theme_override_font_sizes/font_size = 65
+theme_override_styles/normal = SubResource("StyleBoxFlat_xtxdr")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_d17m1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1qg81")
+text = "Torna al menu"
+
+[connection signal="pressed" from="Menu/Facile" to="." method="_on_facile_pressed"]
+[connection signal="pressed" from="Menu/Media" to="." method="_on_media_pressed"]
+[connection signal="pressed" from="Menu/Difficile" to="." method="_on_difficile_pressed"]
+[connection signal="pressed" from="Menu/Impossibile" to="." method="_on_impossibile_pressed"]
+[connection signal="pressed" from="Menu/Torna al menu" to="." method="_on_torna_al_menu_pressed"]

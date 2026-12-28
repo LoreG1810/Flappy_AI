@@ -27,7 +27,7 @@ var tempo_gen: float = 0.0
 var attesa: float = 0.0
 
 # Il nodo sopra il gestore, quello che crea i muri
-@onready var spawner = get_parent()
+@onready var spawner = $"../SpawnerMuri"
 
 func _ready() -> void:
 	# Muri fermi finché non arriva una generazione
