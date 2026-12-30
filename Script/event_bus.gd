@@ -27,7 +27,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	
-	if not Play and is_Dead and Input.is_action_just_pressed("Salta"):
+	if not Play and Input.is_action_just_pressed("Salta"):
 		_restart_game()
 
 # Agiorna la score

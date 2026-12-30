@@ -11,6 +11,22 @@ func _ready() -> void:
 	modelli_dict = JSON.parse_string(modelli_json)
 	_spawn_ai(EventBus.Lvl_Ai)
 
+func _physics_process(_delta: float) -> void:
+	if EventBus.Lvl_Ai == "":
+		return
+
+	var ai = get_tree().get_nodes_in_group("bird")[0]
+
+	if EventBus.is_Dead and ai.is_alive:
+		ai.freeze = true
+		$Player.freeze = true
+		print("YOU LOST")
+	elif  not EventBus.is_Dead and not ai.is_alive:
+		ai.freeze = true
+		$Player.freeze = true
+		EventBus.Play = false
+		print("YOU WIN")
+
 func _spawn_ai(lvl_ai: String) -> void:
 	var bird_ai = preload("res://Scene/AI.tscn").instantiate()
 	bird_ai.rete = NeuraNetwork.new()

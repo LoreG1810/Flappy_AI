@@ -6,6 +6,7 @@ func _process(_delta: float) -> void:
 func _on_gioca_pressed() -> void:
 	# Fa partire il gioco
 	get_tree().paused = false
+	EventBus.Lvl_Ai = ""
 	get_tree().call_deferred("change_scene_to_file", "res://Scene/game.tscn")
 
 func _on_pva_pressed() -> void:

@@ -6,6 +6,7 @@ var id: int = 0
 var tempo: float = 0.0
 var score: int = 0
 var is_alive := true
+var stay_dead := true
 
 func prossimo_muro() -> Node2D:
 	var next: Node2D = null
@@ -37,7 +38,9 @@ func muori():
 		return
 	is_alive = false
 	EventBus.AI_Death.emit(self)
-	queue_free()
+	
+	if not stay_dead:
+		queue_free()
 
 func _ready() -> void:
 	add_to_group("bird")

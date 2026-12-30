@@ -5,20 +5,23 @@ extends CharacterBody2D
 # Definisce le variabili fondamentali
 var accelerazione: Vector2 = Vector2(0, 0.5)
 var velocita: Vector2 = Vector2(0, 0)
+# Dice se l'uccelino si deve muovere o meno
+var freeze := false
 
 func jump():
 	velocita.y = -11.5
 	
 func update(delta):
-	# Defiamo come funziona il movimento
-	# Incrementa la velocità per mezzo dell'acelerazione
-	velocita += accelerazione
-	position += velocita
+	if not freeze:
+		# Defiamo come funziona il movimento
+		# Incrementa la velocità per mezzo dell'acelerazione
+		velocita += accelerazione
+		position += velocita
 
-	# Settiamo una rotazione in base alla velocità
-	if velocita.y <= 23:
-		rotation_degrees = lerp(rotation_degrees, (velocita.y / 11.5) * 45, 15.0 * delta)
+		# Settiamo una rotazione in base alla velocità
+		if velocita.y <= 23:
+			rotation_degrees = lerp(rotation_degrees, (velocita.y / 11.5) * 45, 15.0 * delta)
 
-	# Se il player va troppo off screan viene rimosso per non occupare memoria
-	if position.y >= 2000:
-		queue_free()
+		# Se il player va troppo off screan viene rimosso per non occupare memoria
+		if position.y >= 2000:
+			queue_free()

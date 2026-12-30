@@ -91,6 +91,7 @@ func inizia_generazione(popolazione: Array) -> void:
 	# Crea un uccello per ogni individuo, ognuno con la sua rete
 	for individuo in popolazione:
 		var uccello = SCENA_AI.instantiate()
+		uccello.stay_dead = false
 		uccello.id = int(individuo["id"])
 		uccello.rete = NeuraNetwork.new()
 		uccello.rete.carica(individuo)
