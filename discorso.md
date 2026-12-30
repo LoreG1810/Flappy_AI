@@ -17,11 +17,11 @@ Per ragazzi dai 14 ai 19 anni, ognuno con un computer e il gioco davanti. Il tes
 
 Buongiorno a tutti, prima di iniziare voglio farvi una domanda, tutti avete usato almeno una volta ChatGPT, Claude o Gemini, giusto? Bene qualcuno di voi sa dirmi come funzionano?
 
-L’obiettivo di quest’ora è questo: quando uscite di qui, dovete sapere come ragiona una rete neurale, cioè il meccanismo che sta dentro i LLM e le IA.
+L’obiettivo di quest’ora è questo: quando uscite di qui, dovete sapere come ragiona una rete neurale, cioè il meccanismo che sta alla base dei LLM e le IA.
 
 Volendo potremmo partire direttamente da Chatgpt, ma sarebbe troppo complicato. Il modo piu semplice è partire da qualcosa di piccolo, infatti utilizzeremo un gioco.
 
-È un clone di Flappy Bird, programmato da me. Nella mia versione un piccolo robottino deve scappare dalle intelligenze artificiali.
+È una versione di Flappy Bird, programmato da me. Nella mia versione un piccolo robottino deve scappare dalle intelligenze artificiali.
 
 Faremo così: iniziate a giocare per prendere familiarità, poi vediamo come funziona, poi vi cimenterete nei vari livelli. Alla fine vedremo come siamo passati da reti neurali semplici come questa ai modelli di oggi.
 
@@ -75,9 +75,9 @@ $$
 
 ### Dal neurone alla rete 
 
-Ma da solo un neurone non riesce a fare quasi nulla, perciò, come potete vedere nel disegno, li colleghiamo insieme creando una **Rete Neurale** in questo moto i risultati del primo strato diventano l'input del secondo.
+Ma da solo un neurone non riesce a fare quasi nulla, perciò, come potete vedere nel disegno, li colleghiamo insieme creando una **Rete Neurale** in questo modgito i risultati del primo strato diventano l'input del secondo.
 
-Nel nostro caso la rete ha 25 parametri modificabili (sia i pesi che i biases) ed esegue i calcoli 60 volte al secondo, se il risultato finale è maggiore di 0 salta.
+Nel nostro caso la rete ha 25 parametri modificabili, a confronto con il primo modello di ChatGPT aveva **175 miliardi** di parametri e si stima che astra 6.2 (il modello piu recente) abbia **10 mila miliardi** di parametri; tornando a noi la nostra rete esegue i calcoli 60 volte al secondo, se il risultato finale è maggiore di 0 salta.
 
 ## 4. Giocatore contro IA
 

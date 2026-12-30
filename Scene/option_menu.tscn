@@ -118,7 +118,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_hctcc")
 theme_override_font_sizes/font_size = 45
-text = "TEST"
+text = "button"
 
 [node name="PausaIndietro" type="HBoxContainer" parent="Menu" unique_id=2090041589]
 layout_mode = 2
@@ -137,7 +137,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_hctcc")
 theme_override_font_sizes/font_size = 45
-text = "TEST"
+text = "button"
 
 [node name="Torna al menu" type="Button" parent="Menu" unique_id=396122581]
 layout_mode = 2
