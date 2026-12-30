@@ -28,3 +28,7 @@ func _on_torna_al_menu_pressed() -> void:
 func _on_esci_pressed() -> void:
 	# Chiude il gioco
 	get_tree().quit()
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("Pausa"):
+		get_tree().paused = not get_tree().paused

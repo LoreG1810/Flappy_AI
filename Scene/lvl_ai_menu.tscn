@@ -69,6 +69,28 @@ shadow_color = Color(0, 0, 0, 0.22745098)
 shadow_size = 10
 shadow_offset = Vector2(5, 5)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kqsxi"]
+content_margin_top = 10.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0, 0, 0, 0.22745098)
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pvidh"]
+content_margin_top = 10.0
+bg_color = Color(0.542318, 0.54231805, 0.5423178, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+shadow_color = Color(0, 0, 0, 0.22745098)
+shadow_size = 10
+shadow_offset = Vector2(5, 5)
+
 [node name="Control" type="Control" unique_id=586908019]
 process_mode = 3
 layout_mode = 3
@@ -179,8 +201,8 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("1_75nk0")
 theme_override_font_sizes/font_size = 65
-theme_override_styles/normal = SubResource("StyleBoxFlat_xtxdr")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_d17m1")
+theme_override_styles/normal = SubResource("StyleBoxFlat_kqsxi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pvidh")
 theme_override_styles/hover = SubResource("StyleBoxFlat_1qg81")
 text = "Torna al menu"
 

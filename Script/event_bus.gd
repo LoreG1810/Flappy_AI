@@ -30,10 +30,6 @@ func _process(_delta: float) -> void:
 	if not Play and is_Dead and Input.is_action_just_pressed("Salta"):
 		_restart_game()
 
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("Pausa"):
-		get_tree().paused = not get_tree().paused
-
 # Agiorna la score
 func _on_score():
 	current_score += 1

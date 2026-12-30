@@ -16,7 +16,11 @@ func _on_pva_pressed() -> void:
 	add_child(lvl_ai_menu_scene)
 
 func _on_opzioni_pressed() -> void:
-	pass # Replace with function body.
+	var option_menu_scene = preload("res://Scene/option_menu.tscn").instantiate()
+	get_tree().paused = false
+	$Menu.visible = false
+	$Titolo.visible = false
+	add_child(option_menu_scene)
 
 func _on_esci_pressed() -> void:
 	# Quitta
