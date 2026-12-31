@@ -33,6 +33,8 @@ project/assembly_name="Flappy_Bird"
 [global_group]
 
 player=""
+schermo_win/lose=""
+schermo_end=""
 
 [input]
 

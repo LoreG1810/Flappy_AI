@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dyyami560vh6j"]
+
+[ext_resource type="FontFile" uid="uid://depsl3weleljc" path="res://Font/Minecraft.ttf" id="1_ubqiu"]
+
+[node name="WinScreen" type="Control" unique_id=1045160842 groups=["schermo_end"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Blur" type="ColorRect" parent="." unique_id=1753607596]
+layout_mode = 1
+offset_right = 1920.0
+offset_bottom = 1080.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(0.3254902, 0, 0, 0.36862746)
+
+[node name="Label" type="Label" parent="." unique_id=1560315913]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 535.0
+offset_top = 417.0
+offset_right = 1385.0
+offset_bottom = 617.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_ubqiu")
+theme_override_font_sizes/font_size = 200
+text = "Hai Perso"
+
+[node name="Label2" type="Label" parent="." unique_id=848323557]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 748.0
+offset_top = 603.0
+offset_right = 1172.0
+offset_bottom = 663.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_ubqiu")
+theme_override_font_sizes/font_size = 60
+text = "Salta per riprovare"

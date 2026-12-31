@@ -17,15 +17,19 @@ func _physics_process(_delta: float) -> void:
 
 	var ai = get_tree().get_nodes_in_group("bird")[0]
 
-	if EventBus.is_Dead and ai.is_alive:
-		ai.freeze = true
-		$Player.freeze = true
-		print("YOU LOST")
-	elif  not EventBus.is_Dead and not ai.is_alive:
-		ai.freeze = true
-		$Player.freeze = true
-		EventBus.Play = false
-		print("YOU WIN")
+	if not len(get_tree().get_nodes_in_group("schermo_end")) > 0:
+		if EventBus.is_Dead and ai.is_alive:
+			var lose_screen_scene = preload("res://Scene/lose_screen.tscn").instantiate()
+			$Player.freeze = true
+			ai.freeze = true
+			$UI.add_child(lose_screen_scene)
+
+		elif  not EventBus.is_Dead and not ai.is_alive:
+			var win_screen_scene = preload("res://Scene/win_screen.tscn").instantiate()
+			ai.freeze = true
+			$Player.freeze = true
+			EventBus.Play = false
+			$UI.add_child(win_screen_scene)
 
 func _spawn_ai(lvl_ai: String) -> void:
 	var bird_ai = preload("res://Scene/AI.tscn").instantiate()
