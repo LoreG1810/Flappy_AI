@@ -19,10 +19,11 @@ func _on_continua_pressed() -> void:
 func _on_ricomincia_pressed() -> void:
 	# Restarta il gioco
 	EventBus._restart_game()
+	get_tree().call_deferred("change_scene_to_file", "res://Scene/game.tscn")
 
 func _on_torna_al_menu_pressed() -> void:
 	# Riporta al menù principale
-	get_tree().paused = false
+	EventBus._restart_game()
 	get_tree().call_deferred("change_scene_to_file", "res://Scene/main_menu.tscn")
 
 func _on_esci_pressed() -> void:

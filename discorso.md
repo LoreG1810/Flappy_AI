@@ -15,19 +15,19 @@ Per ragazzi dai 14 ai 19 anni, ognuno con un computer e il gioco davanti. Il tes
 
 ## 1. Introduzione
 
-Buongiorno a tutti, prima di iniziare voglio farvi una domanda, tutti avete usato almeno una volta ChatGPT, Claude o Gemini, giusto? Bene qualcuno di voi sa dirmi come funzionano?
+Buongiorno a tutti, prima di iniziare voglio farvi una domanda, tutti avete usato almeno una volta ChatGPT, Claude o Gemini, giusto? Bene, qualcuno di voi sa dirmi come funzionano?
 
-L’obiettivo di quest’ora è questo: quando uscite di qui, dovete sapere come ragiona una rete neurale, cioè il meccanismo che sta alla base dei LLM e le IA.
+L’obiettivo di quest’ora è questo: quando uscite di qui, dovete sapere come ragiona una rete neurale, cioè il meccanismo che sta alla base degli LLM e delle IA.
 
-Volendo potremmo partire direttamente da Chatgpt, ma sarebbe troppo complicato. Il modo piu semplice è partire da qualcosa di piccolo, infatti utilizzeremo un gioco.
+Volendo potremmo partire direttamente da ChatGPT, ma sarebbe troppo complicato. Il modo più semplice è partire da qualcosa di piccolo, infatti utilizzeremo un gioco.
 
-È una versione di Flappy Bird, programmato da me. Nella mia versione un piccolo robottino deve scappare dalle intelligenze artificiali.
+È una versione di Flappy Bird, programmata da me. Nella mia versione un piccolo robottino deve scappare dalle intelligenze artificiali.
 
 Faremo così: iniziate a giocare per prendere familiarità, poi vediamo come funziona, poi vi cimenterete nei vari livelli. Alla fine vedremo come siamo passati da reti neurali semplici come questa ai modelli di oggi.
 
-## 2. Si prova il gioco e si cambiano le impostazioni 
+## 2. Si prova il gioco e si cambiano le impostazioni
 
-### Prima si gioca 
+### Prima si gioca
 
 Se volete andate a sbirciare nelle impostazioni e poi premete `Gioca` per cominciare la partita.
 
@@ -37,17 +37,17 @@ Cosa guardate per decidere quando saltare? *Lascia rispondere.*
 
 Quanto è lontano il muro, dov’è il buco, se state salendo o cadendo. Come voi anche l'intelligenza artificiale guarderà queste informazioni.
 
-## 3. La matematica di un neurone 
+## 3. La matematica di un neurone
 
 Una rete neurale è fatta di tanti pezzi piccoli, tutti uguali, che si chiamano **neuroni**. Se capite come funziona uno, avete capito la parte più importante.
 
-### Il calcolo 
+### Il calcolo
 
-Un neurone prende dei numeri come input e li processa attraverso dei semplici calcoli di moltiplicazione e addizione restituendoci un nuovo numero
+Un neurone prende dei numeri come input e li processa attraverso dei semplici calcoli di moltiplicazione e addizione restituendoci un nuovo numero.
 
 *Disegna alla lavagna la rete e spiega singolarmente i pesi e i bias*
 
-### La formula 
+### La formula
 
 Vediamo insieme il procedimento e poi anche la formula precisa di un singolo neurone.
 
@@ -57,50 +57,50 @@ Per prima cosa dobbiamo moltiplicare ogni input $x$ per il suo peso $w$ e poi so
 
 #### La seconda Addizione
 
-Aggiungiamo al totale il bias
+Aggiungiamo al totale il bias.
 
 #### La Funzione di Attivazione
 
-Infine passiamo il totale all'interno della funzione di attivazione, che in questo caso è la **Tangente Iperbolica** che ha la particolarita di avere come dominio l'insimeme $\mathbb{R}$ e come codominio $(-1; 1)$
+Infine passiamo il totale all'interno della funzione di attivazione, che in questo caso è la **Tangente Iperbolica** che ha la particolarità di avere come dominio l'insieme $\mathbb{R}$ e come codominio $(-1; 1)$.
 
 $$
 y = \tanh(x_1 w_1 + x_2 w_2 + x_3 w_3 + x_4 w_4 + b)
 $$
 
-Per mantenere la formula più ordinata e generalizarla possiamo scriverla utilizzando la sommatoria, che ci dice di sommare tutti i valori di $x \cdot w$.
+Per mantenere la formula più ordinata e generalizzarla, possiamo scriverla utilizzando la sommatoria, che ci dice di sommare tutti i valori di $x \cdot w$.
 
 $$
 y = \tanh\left(\sum_{i=1}^{n} x_i w_i + b\right)
 $$
 
-### Dal neurone alla rete 
+### Dal neurone alla rete
 
-Ma da solo un neurone non riesce a fare quasi nulla, perciò, come potete vedere nel disegno, li colleghiamo insieme creando una **Rete Neurale** in questo modgito i risultati del primo strato diventano l'input del secondo.
+Ma da solo un neurone non riesce a fare quasi nulla, perciò, come potete vedere nel disegno, li colleghiamo insieme creando una **Rete Neurale**: in questo modo i risultati del primo strato diventano l'input del secondo.
 
-Nel nostro caso la rete ha 25 parametri modificabili, a confronto con il primo modello di ChatGPT aveva **175 miliardi** di parametri e si stima che astra 6.2 (il modello piu recente) abbia **10 mila miliardi** di parametri; tornando a noi la nostra rete esegue i calcoli 60 volte al secondo, se il risultato finale è maggiore di 0 salta.
+Nel nostro caso la rete ha 25 parametri modificabili. A confronto, GPT-3, il modello da cui è nato ChatGPT, aveva **175 miliardi** di parametri e si stima che GPT-6.2 Astra (uno dei modelli più recenti) abbia **10 mila miliardi** di parametri. Tornando a noi, la nostra rete esegue i calcoli 60 volte al secondo: se il risultato finale è maggiore di 0, salta.
 
 ## 4. Giocatore contro IA
 
-Adesso che avete capito come funzionano i calcoli resta ancora una domanda, chi ha scelto questi numeri? In realtà nessuno, si sono scelti da soli.
+Adesso che avete capito come funzionano i calcoli resta ancora una domanda: chi ha scelto questi numeri? In realtà nessuno, si sono scelti da soli.
 
-Abbiamo cominciato con 50 reti, tutti con numeri casuali e quasi tutti perdevano subito. Serviva un modo per premiare le reti migliori dandogli un voto.
+Abbiamo cominciato con 50 reti, tutte con numeri casuali, e quasi tutte perdevano subito. Serviva un modo per premiare le reti migliori, dando loro un voto.
 
 $$
 voto = score \cdot 10 + tempo
 $$
 
-Una volta valutati teniamo solo i 4 migliori, mischiamo tra di loro i valori dei pesi e dei biases aggiungendo una piccola chance per una mutazione. Ripetendo questo passaggio per decine di volte otteniamo un meccanismo che simula la selezione naturale, infatti ad ogni **Generazione** le nostre reti migliorano leggermente.
+Una volta valutate le reti, teniamo solo le 4 migliori e mischiamo tra di loro i valori dei pesi e dei bias, aggiungendo una piccola probabilità di mutazione. Ripetendo questo passaggio per decine di volte otteniamo un meccanismo che simula la selezione naturale: infatti, a ogni **Generazione** le nostre reti migliorano leggermente.
 
-Adesso sfiderete i 4 livelli, ognuno appartenente a una generazione differente e più forte del precedente.
+Adesso sfiderete i 4 livelli, ognuno appartenente a una generazione differente e più forte della precedente.
 
 *Tutti giocano lo stesso livello, un paio di minuti ciascuno. Prima di ogni livello di’ la frase qui sotto.*
 
-- **Facile, generazione 3.** Di solito supera circa 3 muri. I suoi numeri sono ancora quasi casuali.
-- **Medio, generazione 6.** Solo 3 generazioni dopo, arriva a circa 15 muri.
+- **Facile, generazione 5.** Di solito supera circa 6 muri. Ha appena iniziato a imparare.
+- **Medio, generazione 6.** Solo una generazione dopo, arriva a circa 15 muri.
 - **Difficile, generazione 9.** Siamo tra 35 e 40 muri e ormai se la cava anche con quelli che si muovono.
 - **Impossibile, generazione 101.** Nelle prove ha giocato più di mezz’ora di fila senza morire mai.
 
-*Dopo il Livello Imppossibile falli fermare.*
+*Dopo il livello Impossibile falli fermare.*
 
 Tra il primo e l’ultimo livello il programma è identico. Non le abbiamo mai spiegato cos’è un muro o quando saltare. Sono cambiati solo i 25 numeri.
 
@@ -130,7 +130,7 @@ Quindi l’idea c’era già. Mancavano i computer potenti e abbastanza dati.
 
 **2017.** Un gruppo di ricercatori di Google inventa il **Transformer**, un tipo di rete molto adatto ai testi. Quando elabora una parola, calcola quali altre parole della frase contano di più per capirla. Nella sigla GPT, la T sta proprio per Transformer.
 
-**2020.** OpenAI presenta GPT-3, che ha 175 miliardi di pesi. Il nostro robottino ha solo 25: GPT-3 è 7 miliardi di volte più grande.
+**2020.** OpenAI presenta GPT-3, che ha 175 miliardi di pesi. Il nostro robottino ne ha solo 25: GPT-3 è 7 miliardi di volte più grande.
 
 **2022, novembre.** Esce ChatGPT. Raggiunge un milione di utenti in 5 giorni e 100 milioni in circa due mesi.
 
@@ -166,11 +166,11 @@ Un robottino con 25 numeri ha imparato a giocare meglio di noi. Adesso sapete co
 
 **Ci ruberà il lavoro?** Alcuni lavori cambieranno, altri nasceranno. Nessuno sa dire con certezza quanto. Saperla usare bene e saper controllare quello che dice, aiuta.
 
-**Impara mentre le parlo?** Di solito no: i pesi restano fermi durante la conversazione, come quelli dell’uccellino durante la partita. Alcuni servizi però possono usare le chat per allenare versioni future: si controlla nelle impostazioni.
+**Impara mentre le parlo?** Di solito no: i pesi restano fermi durante la conversazione, come quelli del robottino durante la partita. Alcuni servizi però possono usare le chat per allenare versioni future: si controlla nelle impostazioni.
 
 **A cosa serve la tanh?** Senza, tanti neuroni collegati farebbero lo stesso lavoro di uno solo. La tanh permette alla rete di imparare regole più complicate.
 
-**Quanto ci ha messo il robottino a imparare?** Poche generazioni per diventare bravo, circa cento per il Campione. Con il gioco accelerato sono minuti, non giorni.
+**Quanto ci ha messo il robottino a imparare?** Poche generazioni per diventare bravo, circa cento per il livello Impossibile. Con il gioco accelerato sono minuti, non giorni.
 
 **Con cosa hai fatto il gioco?** Il gioco è fatto con Godot, la parte che crea le nuove generazioni è scritta in Python.
 
@@ -178,17 +178,17 @@ Un robottino con 25 numeri ha imparato a giocare meglio di noi. Adesso sapete co
 
 - **Prova il gioco su un computer della scuola**, con la stessa rete e lo stesso browser che useranno i ragazzi. Il filtro della scuola potrebbe bloccare itch.io.
 - **Porta il gioco anche su chiavetta**, in versione Windows.
-- Controlla che le impostazioni usate nella parte 2 ci siano, e che si possano riportare facilmente ai valori di partenza.
-- Controlla che nel menu funzionino i livelli Principiante, Medio, Difficile e Campione.
-- Rifai da solo i due calcoli della parte 3 e portali scritti su un foglio.
+- Controlla che nelle impostazioni funzionino il colore e il cambio dei tasti.
+- Controlla che nel menu funzionino i livelli Facile, Medio, Difficile e Impossibile.
+- Prepara su un foglio il disegno della rete e la formula della parte 3.
 - Se la barra spaziatrice non risponde, basta fare clic dentro il gioco.
-- Se il giocatore muore per primo, i muri si fermano e la partita finisce lì.
-- Il Principiante a volte va meglio del previsto, il Medio peggio. Se succede, dillo: conta anche la fortuna.
+- Se il giocatore muore per primo, i muri si fermano e appare la schermata “Hai Perso”.
+- Il Facile a volte va meglio del previsto, il Medio peggio. Se succede, dillo: conta anche la fortuna.
 
 ## Se il tempo non torna
 
 - **Sei in ritardo:** salta il livello Medio, e nella storia racconta solo 1943, 1957, 1986, 2017 e 2022. Risparmi circa 5 minuti.
-- **Sei in anticipo:** fai inventare a loro i pesi di un neurone, e calcolate insieme se l’uccello salta.
+- **Sei in anticipo:** fai inventare a loro i pesi di un neurone, e calcolate insieme se il robottino salta.
 
 ## Fonti della parte storica
 

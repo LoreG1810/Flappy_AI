@@ -149,6 +149,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_uwwgd")
 text = "Torna al menu"
 
 [node name="Esci" type="Button" parent="Menu" unique_id=1835660798]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 offset_transform_enabled = true

@@ -17,6 +17,7 @@ var Play: bool = true
 var colore: Color = "#5fcde4"
 # Dice al game che livello di ai spawnare
 var Lvl_Ai := ""
+var blocco_salta := 0.0
 
 func _ready() -> void:
 	# Funziona sempre
@@ -25,10 +26,14 @@ func _ready() -> void:
 	Score.connect(_on_score)
 	Death.connect(_on_death)
 
-func _process(_delta: float) -> void:
-	
+func _process(delta: float) -> void:
+	if blocco_salta > 0:
+		blocco_salta -= delta
+		return
+
 	if not Play and Input.is_action_just_pressed("Salta"):
 		_restart_game()
+		get_tree().call_deferred("change_scene_to_file", "res://Scene/main_menu.tscn")
 
 # Agiorna la score
 func _on_score():
@@ -45,4 +50,3 @@ func _restart_game() -> void:
 	Play = true
 	is_Dead = false
 	get_tree().paused = false
-	get_tree().call_deferred("change_scene_to_file", "res://Scene/game.tscn")
