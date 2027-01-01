@@ -33,7 +33,7 @@ func _process(delta: float) -> void:
 
 	if not Play and Input.is_action_just_pressed("Salta"):
 		_restart_game()
-		get_tree().call_deferred("change_scene_to_file", "res://Scene/main_menu.tscn")
+		get_tree().call_deferred("change_scene_to_file", "res://Scene/game.tscn")
 
 # Agiorna la score
 func _on_score():

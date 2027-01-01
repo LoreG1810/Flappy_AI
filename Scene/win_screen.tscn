@@ -43,4 +43,4 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("1_kafqp")
 theme_override_font_sizes/font_size = 60
-text = "Hai battuto l'IA"
+text = "Hai battuto l'IA, salta per rigiocare"
